@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Вайбкодинг 2026 — Как за 5 секунд завоевать внимание клиента</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #FAF6F1;
+  --bg-card: #FFFFFF;
+  --orange: #C8762E;
+  --orange-light: #D98A45;
+  --orange-dark: #A8621F;
+  --text: #0F0F0F;
+  --text-secondary: #3D3D3D;
+  --text-light: #7A7A7A;
+  --border: rgba(200,118,46,0.12);
+  --border-strong: rgba(200,118,46,0.22);
+  --shadow: 0 2px 16px rgba(0,0,0,0.04);
+  --shadow-card: 0 12px 40px rgba(0,0,0,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Premium typography */
+.font-serif {
+  font-family:'Playfair Display','Times New Roman',Georgia,serif;
+}
+
+/* Serif headings like in screenshots */
+.font-serif {
+  font-family:'Playfair Display','Times New Roman',Georgia,serif;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 20px;
+  background:rgba(253,245,237,0.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.header-badge {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 16px;
+  background:rgba(255,255,255,0.6);
+  border:1px solid rgba(232,137,58,0.12);
+  border-radius:24px;
+  font-size:11px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
+  color:var(--text);
+}
+.header-badge::before {
+  content:''; width:8px; height:8px; border-radius:50%;
+  background:var(--orange); flex-shrink:0;
+}
+.header-menu {
+  width:32px; height:32px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px;
+  cursor:pointer;
+}
+.header-menu span {
+  display:block; width:22px; height:2px;
+  background:var(--text); border-radius:2px;
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position:fixed; top:0; left:0; right:0; bottom:0; z-index:2000;
+  background:rgba(253,245,237,0.98);
+  backdrop-filter:blur(30px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+  opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+.mobile-menu.open { opacity:1; pointer-events:auto; }
+.mobile-menu a {
+  font-size:22px; font-weight:600; color:var(--text); text-decoration:none;
+  padding:12px 24px; border-radius:12px; transition:background 0.2s;
+}
+.mobile-menu a:hover { background:rgba(232,137,58,0.1); }
+.mobile-menu-close {
+  position:absolute; top:20px; right:20px;
+  width:32px; height:32px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; color:var(--text);
+}
+
+/* ===== SECTIONS ===== */
+.s {
+  position:relative;
+  min-height:100vh;
+  padding:80px 20px 40px;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+.s-inner {
+  position:relative; z-index:2;
+  max-width:420px; margin:0 auto; width:100%;
+}
+
+/* Background decorations */
+.bg-deco {
+  position:absolute; top:0; left:0; right:0; bottom:0; z-index:1;
+  pointer-events:none; overflow:hidden;
+}
+.arc {
+  position:absolute;
+  border:1px solid rgba(232,137,58,0.12);
+  border-radius:50%;
+  animation:arcFloat 8s ease-in-out infinite;
+}
+@keyframes arcFloat {
+  0%,100% { transform:translateY(0) rotate(0deg); }
+  50% { transform:translateY(-15px) rotate(2deg); }
+}
+.glow {
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(232,137,58,0.08) 0%, transparent 70%);
+  animation:glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity:0.6; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.1); }
+}
+
+/* Label */
+.label {
+  font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+  color:var(--orange); margin-bottom:20px;
+  opacity:0.8;
+}
+
+/* Headings */
+h1 {
+  font-family:'Playfair Display','Times New Roman',Georgia,serif;
+  font-size:32px; font-weight:500; line-height:1.15;
+  color:var(--text); margin-bottom:12px;
+  letter-spacing:-0.01em;
+}
+h1 .a {
+  font-weight:500;
+  font-style:italic;
+  color:var(--orange);
+}
+h1 .a, h2 .a, h3 .a, p .a {
+  color:var(--orange);
+}
+h1 .a {
+  font-weight:500;
+  font-style:italic;
+}
+h2 {
+  font-family:'Playfair Display','Times New Roman',Georgia,serif;
+  font-size:28px; font-weight:500; line-height:1.2;
+  color:var(--text); margin-bottom:10px;
+  letter-spacing:-0.01em;
+}
+h2 .a {
+  font-weight:500;
+  font-style:italic;
+  color:var(--orange);
+}
+h3 {
+  font-family:'Playfair Display','Times New Roman',Georgia,serif;
+  font-size:20px; font-weight:500; line-height:1.3;
+  color:var(--text); margin-bottom:10px;
+}
+h4 {
+  font-size:16px; font-weight:600; line-height:1.4;
+  color:var(--text); margin-bottom:6px;
+  letter-spacing:0.01em;
+}
+p {
+  font-size:16px; line-height:1.75; color:var(--text-secondary);
+  margin-bottom:16px;
+  font-weight:400;
+}
+p .a {
+  color:var(--orange);
+  font-weight:500;
+}
+
+/* Separator */
+.sep {
+  width:32px; height:2px;
+  background:var(--orange);
+  border-radius:1px; margin:16px 0 24px;
+  opacity:0.8;
+}
+
+/* Cards */
+.card {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px 24px;
+  box-shadow:var(--shadow-card);
+  margin-bottom:20px;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 16px 48px rgba(0,0,0,0.08);
+}
+.card p { font-size:15px; line-height:1.7; margin-bottom:0; color:var(--text-secondary); }
+.card p + p { margin-top:12px; }
+
+/* Feature cards */
+.feat-card {
+  display:flex; align-items:flex-start; gap:14px;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  transition:transform 0.2s ease;
+}
+.feat-card:hover {
+  transform:translateX(4px);
+}
+.feat-card-content p { margin:0; font-size:15px; line-height:1.7; color:var(--text-secondary); }
+
+/* Icon box */
+.ico-box {
+  display:flex; align-items:center; justify-content:center;
+  width:44px; height:44px; min-width:44px;
+  background:rgba(200,118,46,0.06);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--orange);
+  transition:all 0.2s ease;
+}
+.ico-box:hover {
+  background:rgba(200,118,46,0.1);
+  transform:scale(1.05);
+}
+.ico-box svg { width:24px; height:24px; }
+.ico-box-sm { width:36px; height:36px; min-width:36px; border-radius:8px; }
+.ico-box-sm svg { width:18px; height:18px; }
+
+/* Step */
+.step { display:flex; align-items:flex-start; gap:14px; }
+.step h4 { margin-bottom:2px; }
+.step p { margin:0; font-size:15px; line-height:1.7; color:var(--text-secondary); }
+
+/* Dots */
+.dots {
+  display:flex; justify-content:center; gap:8px;
+  margin:20px 0;
+}
+.dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--border-strong);
+  transition:background 0.3s;
+}
+.dot.on { background:var(--orange); }
+
+/* Scroll down */
+.scroll-down {
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  margin-top:16px;
+  color:var(--orange); font-size:10px; font-weight:500;
+  letter-spacing:3px; text-transform:uppercase;
+  animation:scrollBounce 2.5s ease-in-out infinite;
+  opacity:0.7;
+}
+.scroll-down svg { color:var(--orange); }
+@keyframes scrollBounce {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(6px); }
+}
+
+/* CTA Button */
+.cta-btn {
+  display:inline-flex; align-items:center; gap:12px;
+  background:#FFF8F2;
+  border:1px solid rgba(232,137,58,0.15);
+  border-radius:16px;
+  padding:16px 20px;
+  color:var(--text); font-size:15px; font-weight:600;
+  text-decoration:none;
+  box-shadow:0 4px 24px rgba(232,137,58,0.08);
+  transition:all 0.3s ease;
+  cursor:pointer;
+}
+.cta-btn:hover { 
+  transform:translateY(-2px); 
+  box-shadow:0 8px 32px rgba(232,137,58,0.12);
+}
+.cta-btn .tg-icon {
+  width:40px; height:40px; min-width:40px;
+  background:var(--orange);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.cta-btn .tg-icon svg { width:20px; height:20px; color:white; }
+.cta-btn .wa-icon {
+  width:40px; height:40px; min-width:40px;
+  background:var(--orange);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.cta-btn .wa-icon svg { width:20px; height:20px; color:white; }
+.wa-btn { border-color: var(--border); }
+.wa-btn:hover { border-color: var(--border-strong); }
+
+/* Telegram link */
+.tg-link {
+  color:var(--orange); font-weight:600; text-decoration:none;
+  display:inline-flex; align-items:center; gap:6px;
+  letter-spacing:0.02em;
+  transition:opacity 0.2s;
+}
+.tg-link:hover { opacity:0.8; }
+.tg-link-c {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px;
+  background:var(--orange); border-radius:50%;
+}
+.tg-link-c svg { width:12px; height:12px; color:white; }
+
+/* Search item */
+.search-item {
+  display:flex; align-items:center; gap:12px;
+  background:rgba(255,255,255,0.5);
+  border:1px solid rgba(232,137,58,0.12);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  transition:all 0.2s ease;
+}
+.search-item:hover {
+  border-color:rgba(232,137,58,0.2);
+  box-shadow:0 4px 20px rgba(232,137,58,0.06);
+}
+.search-item svg { width:20px; height:20px; color:var(--orange); flex-shrink:0; }
+.search-item span { font-size:15px; font-weight:500; color:var(--text); }
+
+/* AOS animations */
+.aos {
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.aos.visible { opacity:1; transform:translateY(0); }
+.aos.d1 { transition-delay:0.1s; }
+.aos.d2 { transition-delay:0.2s; }
+.aos.d3 { transition-delay:0.3s; }
+.aos.d4 { transition-delay:0.4s; }
+.aos.d5 { transition-delay:0.5s; }
+
+/* Result card special */
+.result-highlight {
+  background:linear-gradient(135deg, rgba(232,137,58,0.06) 0%, rgba(232,137,58,0.02) 100%);
+  border:1px solid rgba(232,137,58,0.18);
+}
+
+/* Footer */
+.footer {
+  padding:48px 20px 60px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  margin-top:20px;
+}
+.footer p {
+  font-size:14px; color:var(--text-light); margin-bottom:10px;
+  letter-spacing:0.02em;
+}
+.footer .a { color:var(--orange); }
+
+/* Hero image area */
+.hero-img-wrap {
+  position:relative; width:100%; height:320px; margin-top:20px;
+  display:flex; align-items:flex-end; justify-content:center;
+}
+.hero-img-wrap img {
+  max-height:100%; max-width:100%; object-fit:contain;
+}
+
+/* Character image */
+.char-img {
+  position:absolute; right:-40px; bottom:0;
+  width:280px; height:auto;
+  pointer-events:none;
+}
+
+/* Certificate images */
+.cert-wrap {
+  display:flex; gap:12px; margin:16px 0;
+  overflow-x:auto; padding-bottom:8px;
+  scrollbar-width:none;
+}
+.cert-wrap::-webkit-scrollbar { display:none; }
+.cert-wrap img {
+  height:140px; width:auto; border-radius:10px;
+  box-shadow:var(--shadow); flex-shrink:0;
+  transition:transform 0.3s ease;
+}
+.cert-wrap img:hover {
+  transform:scale(1.03);
+}
+
+/* Services list */
+.svc-item {
+  display:flex; align-items:flex-start; gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.svc-item:last-child { border-bottom:none; padding-bottom:0; }
+.svc-item:first-child { padding-top:0; }
+.svc-item:last-child { border-bottom:none; }
+.svc-item h4 { font-size:16px; margin-bottom:4px; font-weight:600; }
+.svc-item p { font-size:14px; margin:0; color:var(--text-secondary); line-height:1.6; }
+
+/* Result list */
+.result-list {
+  display:flex; flex-direction:column; gap:8px;
+  margin:12px 0;
+}
+.result-list-item {
+  display:flex; align-items:center; gap:8px;
+  font-size:14px; color:var(--text);
+}
+.result-list-item::before {
+  content:''; color:var(--orange); font-weight:700; font-size:16px;
+}
+
+/* Responsive */
+@media (min-width:768px) {
+  .s { padding:100px 40px 60px; }
+  .s-inner { max-width:520px; }
+  h1 { font-size:42px; }
+  h2 { font-size:36px; }
+}
+
+/* Dramatic shine effects */
+.shine-line {
+  position:absolute;
+  width:1.5px;
+  background:linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.8) 20%, rgba(200,160,100,0.4) 45%, rgba(255,255,255,0.8) 70%, transparent 100%);
+  border-radius:1px;
+  pointer-events:none;
+  filter:blur(0.5px);
+  animation:shineMove 5s ease-in-out infinite;
+}
+@keyframes shineMove {
+  0%,100% { opacity:0.2; transform:translateY(0) scaleY(1); }
+  50% { opacity:0.9; transform:translateY(-30px) scaleY(1.1); }
+}
+.shine-spot {
+  position:absolute;
+  width:150px; height:150px;
+  background:radial-gradient(circle, rgba(255,245,230,0.5) 0%, rgba(200,150,80,0.15) 35%, transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(2px);
+  animation:spotPulse 4s ease-in-out infinite;
+}
+@keyframes spotPulse {
+  0%,100% { opacity:0.3; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.3); }
+}
+
+/* Extra sparkle particles */
+.sparkle {
+  position:absolute;
+  width:4px; height:4px;
+  background:radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  animation:sparkleFloat 3s ease-in-out infinite;
+}
+@keyframes sparkleFloat {
+  0%,100% { opacity:0; transform:translateY(0) scale(0); }
+  30% { opacity:1; transform:translateY(-20px) scale(1); }
+  60% { opacity:0.3; transform:translateY(-40px) scale(0.5); }
+}
+
+/* Light sweep effect */
+.light-sweep {
+  position:absolute;
+  width:200px; height:100%;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+  pointer-events:none;
+  animation:sweep 8s ease-in-out infinite;
+}
+@keyframes sweep {
+  0% { left:-200px; opacity:0; }
+  50% { opacity:1; }
+  100% { left:100%; opacity:0; }
+}
+
+
+/* ===== MOTION DESIGN - ENHANCED ===== */
+
+/* Smooth scroll with momentum */
+html { 
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* 3D perspective for cards */
+.s-inner {
+  perspective: 1000px;
+}
+
+/* Page entrance with blur */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(60px) scale(0.96); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px) rotateY(-5deg); }
+  to { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px) rotateY(5deg); }
+  to { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85) rotateX(10deg); }
+  to { opacity: 1; transform: scale(1) rotateX(0); }
+}
+
+/* Glassmorphism card effect */
+@keyframes glassReveal {
+  from { 
+    opacity: 0; 
+    transform: translateY(50px) rotateX(8deg); 
+    backdrop-filter: blur(0);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) rotateX(0); 
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Magnetic hover effect base */
+.magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Text shimmer effect */
+@keyframes textShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Premium section transitions */
+.s {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.s.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card motion with 3D */
+.card {
+  opacity: 0;
+  transform: translateY(50px) rotateX(5deg) scale(0.97);
+  transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s,
+              transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s,
+              box-shadow 0.4s ease, 
+              border-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+.s.visible .card {
+  opacity: 1;
+  transform: translateY(0) rotateX(0) scale(1);
+}
+
+/* Stagger cards with increasing delay */
+.s.visible .card:nth-child(1) { transition-delay: 0.1s; }
+.s.visible .card:nth-child(2) { transition-delay: 0.22s; }
+.s.visible .card:nth-child(3) { transition-delay: 0.34s; }
+.s.visible .card:nth-child(4) { transition-delay: 0.46s; }
+
+/* Label motion - slide from left with fade */
+.label {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s ease 0s, transform 0.7s ease 0s;
+}
+.s.visible .label {
+  opacity: 0.8;
+  transform: translateX(0);
+}
+
+/* Heading motion - dramatic reveal */
+h1, h2, h3 {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s,
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s;
+}
+.s.visible h1, .s.visible h2, .s.visible h3 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Paragraph motion - wave effect */
+p {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+}
+.s.visible p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Separator line draw with glow */
+.sep {
+  opacity: 0;
+  width: 0;
+  box-shadow: 0 0 0 rgba(200,118,46,0);
+  transition: opacity 0.5s ease 0.3s, 
+              width 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s,
+              box-shadow 0.5s ease 0.6s;
+}
+.s.visible .sep {
+  opacity: 0.8;
+  width: 32px;
+  box-shadow: 0 0 12px rgba(200,118,46,0.2);
+}
+
+/* Step items - slide from left with stagger */
+.step {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.s.visible .step:nth-of-type(1) { opacity: 1; transform: translateX(0); transition-delay: 0.15s; }
+.s.visible .step:nth-of-type(3) { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+.s.visible .step:nth-of-type(5) { opacity: 1; transform: translateX(0); transition-delay: 0.45s; }
+.s.visible .step:nth-of-type(7) { opacity: 1; transform: translateX(0); transition-delay: 0.6s; }
+
+/* Icon box - pop with rotation */
+.ico-box {
+  opacity: 0;
+  transform: scale(0.4) rotate(-15deg);
+  transition: opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+              transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+              background 0.2s ease;
+}
+.s.visible .ico-box {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+/* Search items - slide in with bounce */
+.search-item {
+  opacity: 0;
+  transform: translateX(-25px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.s.visible .search-item:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.15s; }
+.s.visible .search-item:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+.s.visible .search-item:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.45s; }
+
+/* Feature cards - cascade */
+.feat-card {
+  opacity: 0;
+  transform: translateY(25px) scale(0.98);
+  transition: all 0.55s ease;
+}
+.s.visible .feat-card:nth-child(1) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.1s; }
+.s.visible .feat-card:nth-child(2) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.2s; }
+.s.visible .feat-card:nth-child(3) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.3s; }
+.s.visible .feat-card:nth-child(4) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.4s; }
+
+/* Service items - reveal */
+.svc-item {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.45s ease;
+}
+.s.visible .svc-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.08s; }
+.s.visible .svc-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.16s; }
+.s.visible .svc-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.24s; }
+.s.visible .svc-item:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+.s.visible .svc-item:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+
+/* Result list items - checkmark pop */
+.result-list-item {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: all 0.45s ease;
+}
+.s.visible .result-list-item:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.12s; }
+.s.visible .result-list-item:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.22s; }
+.s.visible .result-list-item:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.32s; }
+.s.visible .result-list-item:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.42s; }
+
+/* CTA button - dramatic entrance */
+.cta-btn {
+  opacity: 0;
+  transform: translateY(25px) scale(0.96);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+.s.visible .cta-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Dots - fade in sequence */
+.dots {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.7s;
+}
+.s.visible .dots {
+  opacity: 1;
+}
+
+/* Certificate images - 3D flip feel */
+.cert-wrap img {
+  opacity: 0;
+  transform: translateY(25px) rotateY(-8deg) scale(0.95);
+  transition: all 0.7s ease;
+}
+.s.visible .cert-wrap img:nth-child(1) { opacity: 1; transform: translateY(0) rotateY(0) scale(1); transition-delay: 0.15s; }
+.s.visible .cert-wrap img:nth-child(2) { opacity: 1; transform: translateY(0) rotateY(0) scale(1); transition-delay: 0.3s; }
+
+/* Character image - float up */
+.s-inner img[src*="девушка"] {
+  opacity: 0;
+  transform: translateY(40px) scale(0.93);
+  transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s;
+}
+.s.visible .s-inner img[src*="девушка"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Background arcs - elegant float */
+.arc {
+  animation: arcFloat 15s ease-in-out infinite;
+}
+.glow {
+  animation: glowPulseMotion 10s ease-in-out infinite;
+}
+
+/* Shine lines - dramatic sweep */
+.shine-line {
+  animation: shineMove 7s ease-in-out infinite;
+}
+.shine-spot {
+  animation: spotPulse 6s ease-in-out infinite;
+}
+.sparkle {
+  animation: sparkleFloat 4s ease-in-out infinite;
+}
+
+/* Premium hover micro-interactions */
+.card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.1);
+}
+.ico-box:hover {
+  transform: scale(1.1) rotate(5deg);
+  background: rgba(200,118,46,0.12);
+}
+.feat-card:hover {
+  transform: translateX(8px);
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+.search-item:hover {
+  transform: translateX(6px);
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+/* Active state */
+.cta-btn:active {
+  transform: translateY(-1px) scale(0.97);
+  transition: transform 0.1s;
+}
+
+/* Smooth page load */
+body {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Header entrance */
+.header {
+  animation: fadeInDown 0.6s ease-out;
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Divider line animation */
+.card > div[style*="height:1px"] {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.5s ease 0.3s, transform 0.6s ease 0.3s;
+}
+.s.visible .card > div[style*="height:1px"] {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Scroll-triggered parallax for bg elements */
+@keyframes parallaxSlow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}
+
+/* Button glow on hover */
+.cta-btn:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08), 0 0 20px rgba(200,118,46,0.08);
+}
+
+/* WhatsApp button special glow */
+.wa-btn:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08), 0 0 20px rgba(200,118,46,0.1);
+}
+
+/* Premium text selection */
+::selection {
+  background: rgba(200,118,46,0.2);
+  color: var(--text);
+}
+
+/* Smooth focus states */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Smooth scroll behavior */
+html { scroll-behavior: smooth; }
+
+/* Page entrance */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Staggered children animation */
+@keyframes staggerFade {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card entrance with spring feel */
+@keyframes cardEnter {
+  0% { opacity: 0; transform: translateY(50px) scale(0.96); }
+  60% { transform: translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Line draw animation */
+@keyframes lineGrow {
+  from { width: 0; }
+  to { width: 32px; }
+}
+
+/* Icon pop */
+@keyframes iconPop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+  70% { transform: scale(1.1) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* Text reveal - character by character feel */
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Glow pulse for accents */
+@keyframes glowPulseMotion {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.15); }
+}
+
+/* Floating elements */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Smooth section transitions */
+.s {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.s.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card motion */
+.card {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s,
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s,
+              box-shadow 0.4s ease, border-color 0.3s ease;
+}
+.s.visible .card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger cards within section */
+.s.visible .card:nth-child(1) { transition-delay: 0.1s; }
+.s.visible .card:nth-child(2) { transition-delay: 0.2s; }
+.s.visible .card:nth-child(3) { transition-delay: 0.3s; }
+.s.visible .card:nth-child(4) { transition-delay: 0.4s; }
+
+/* Label motion */
+.label {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease 0s, transform 0.6s ease 0s;
+}
+.s.visible .label {
+  opacity: 0.8;
+  transform: translateX(0);
+}
+
+/* Heading motion */
+h1, h2, h3 {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s,
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s;
+}
+.s.visible h1, .s.visible h2, .s.visible h3 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Paragraph motion */
+p {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+}
+.s.visible p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Separator line draw */
+.sep {
+  opacity: 0;
+  width: 0;
+  transition: opacity 0.5s ease 0.3s, width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
+}
+.s.visible .sep {
+  opacity: 0.8;
+  width: 32px;
+}
+
+/* Step items stagger */
+.step {
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.s.visible .step:nth-of-type(1) { opacity: 1; transform: translateX(0); transition-delay: 0.2s; }
+.s.visible .step:nth-of-type(3) { opacity: 1; transform: translateX(0); transition-delay: 0.35s; }
+.s.visible .step:nth-of-type(5) { opacity: 1; transform: translateX(0); transition-delay: 0.5s; }
+.s.visible .step:nth-of-type(7) { opacity: 1; transform: translateX(0); transition-delay: 0.65s; }
+
+/* Icon box pop */
+.ico-box {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+              background 0.2s ease;
+}
+.s.visible .ico-box {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Search items slide in */
+.search-item {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.s.visible .search-item:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.2s; }
+.s.visible .search-item:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.35s; }
+.s.visible .search-item:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.5s; }
+
+/* Feature cards */
+.feat-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+.s.visible .feat-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
+.s.visible .feat-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
+.s.visible .feat-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+.s.visible .feat-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
+
+/* Service items */
+.svc-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.4s ease;
+}
+.s.visible .svc-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.s.visible .svc-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.18s; }
+.s.visible .svc-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.26s; }
+.s.visible .svc-item:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
+.s.visible .svc-item:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.42s; }
+
+/* Result list items */
+.result-list-item {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+}
+.s.visible .result-list-item:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.15s; }
+.s.visible .result-list-item:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.25s; }
+.s.visible .result-list-item:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.35s; }
+.s.visible .result-list-item:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.45s; }
+
+/* CTA button */
+.cta-btn {
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+}
+.s.visible .cta-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Dots */
+.dots {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.6s;
+}
+.s.visible .dots {
+  opacity: 1;
+}
+
+/* Scroll down indicator */
+.scroll-down {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.8s;
+}
+.s.visible .scroll-down {
+  opacity: 0.7;
+}
+
+/* Certificate images */
+.cert-wrap img {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.6s ease;
+}
+.s.visible .cert-wrap img:nth-child(1) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.2s; }
+.s.visible .cert-wrap img:nth-child(2) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.35s; }
+
+/* Character image */
+.s-inner img[src*="девушка"] {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
+}
+.s.visible .s-inner img[src*="девушка"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Background arcs - slower, more elegant */
+.arc {
+  animation: arcFloat 12s ease-in-out infinite;
+}
+.glow {
+  animation: glowPulseMotion 8s ease-in-out infinite;
+}
+
+/* Shine lines - more dramatic */
+.shine-line {
+  animation: shineMove 6s ease-in-out infinite;
+}
+.shine-spot {
+  animation: spotPulse 5s ease-in-out infinite;
+}
+
+/* Hover micro-interactions */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+.ico-box:hover {
+  transform: scale(1.08);
+  background: rgba(200,118,46,0.1);
+}
+.feat-card:hover {
+  transform: translateX(6px);
+  border-color: var(--border-strong);
+}
+.search-item:hover {
+  transform: translateX(4px);
+  border-color: var(--border-strong);
+}
+
+/* Active state for buttons */
+.cta-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Smooth page load */
+body {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Header entrance */
+.header {
+  animation: fadeInDown 0.5s ease-out;
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Divider line animation between card items */
+.card > div[style*="height:1px"] {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.4s ease 0.3s, transform 0.5s ease 0.3s;
+}
+.s.visible .card > div[style*="height:1px"] {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+
+/* Marquee ticker */
+.marquee-wrap {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  background: rgba(232,122,42,0.06);
+  border-top: 1px solid rgba(232,122,42,0.12);
+  border-bottom: 1px solid rgba(232,122,42,0.12);
+  padding: 8px 0;
+  margin-top: 28px;
+}
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marqueeScroll 10s linear infinite;
+  width: max-content;
+}
+.marquee span {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--orange);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 0 30px;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-badge">Практический мини-урок</div>
+  <div class="header-menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ===== MOBILE MENU ===== -->
+<nav class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-close" onclick="toggleMenu()">&times;</div>
+  <a href="#hero" onclick="toggleMenu()">Главная</a>
+  <a href="#you-are-here" onclick="toggleMenu()">5 секунд</a>
+  <a href="#about" onclick="toggleMenu()">Обо мне</a>
+  <a href="#services" onclick="toggleMenu()">Услуги</a>
+  <a href="#main-secret" onclick="toggleMenu()">Главный секрет</a>
+  <a href="#four-mistakes" onclick="toggleMenu()">4 ошибки</a>
+  <a href="#results" onclick="toggleMenu()">Результаты</a>
+  <a href="#work-process" onclick="toggleMenu()">Процесс</a>
+  <a href="#gift" onclick="toggleMenu()">Подарок</a>
+</nav>
+
+<!-- ============================================
+     SECTION 1: HERO
+     ============================================ -->
+<section class="s" id="hero" style="padding-top:120px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:600px;height:600px;top:-100px;right:-300px;animation-delay:0s;"></div>
+    <div class="arc" style="width:800px;height:800px;top:20%;right:-400px;animation-delay:1.5s;"></div>
+    <div class="glow" style="width:300px;height:300px;top:30%;right:-80px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    <div class="label aos">Вайбкодинг 2026</div>
+    <h1 class="aos d1">Как за <span class="a">5 секунд</span><br>завоевать<br>внимание клиента<br>и <span class="a">получить заявку</span></h1>
+    <div class="sep aos d1"></div>
+    <p class="aos d2">Практический мини-урок<br>для экспертов и предпринимателей,<br>которые устали работать живыми<br>автоответчиками, хотят сделать<br>свой продукт понятным для людей<br>с первого взгляда и наконец-то<br>освободить свои руки для<br>масштабирования проекта.</p>
+
+    <div class="aos d3" style="display:flex;flex-direction:column;gap:12px;margin-top:24px;">
+      <a href="https://t.me/ytka_v_kepkee" target="_blank" rel="noopener noreferrer" class="cta-btn">
+        <span class="tg-icon" style="background:var(--orange);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-16.06 6.2a2.25 2.25 0 0 0-.215 4.07l3.64 1.21 1.42 4.53a2.25 2.25 0 0 0 3.93.52l2.13-3.24 4.18 1.38a2.25 2.25 0 0 0 2.86-1.38l2.66-10.64a2.242 2.242 0 0 0-1.55-2.78z"/><path d="M9.5 13.5L15 9l-4.5 6.5"/></svg></span>
+        <span>Перейти в Telegram</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto;color:var(--orange);"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="https://wa.me/89887221888" target="_blank" rel="noopener noreferrer" class="cta-btn wa-btn">
+        <span class="wa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span>Написать в WhatsApp</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto;color:#25D366;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="marquee-wrap aos d4">
+      <div class="marquee">
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+      </div>
+    </div>
+
+
+    <div class="aos d3" style="display:flex;align-items:center;gap:10px;margin-top:20px;">
+      <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <span style="font-size:13px;color:var(--text-secondary);">Польза, которая работает<br>на ваш результат</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 2: YOU ARE HERE
+     ============================================ -->
+<section class="s" id="you-are-here" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <h2 class="aos d1">Вы уже здесь...</h2>
+    <div class="sep aos d1"></div>
+    <p class="aos d2">Прямо сейчас происходит то же самое,<br>что случается, когда человек впервые<br>заходит на вашу страницу.</p>
+    <p class="aos d2" style="font-size:18px;font-weight:600;color:var(--orange);">У него есть ровно 5 секунд</p>
+    <p class="aos d2">Он смотрит на экран и пытается понять:</p>
+
+    <div class="aos d3" style="margin:16px 0;">
+      <div class="search-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>«Я куда попал?»</span>
+      </div>
+      <div class="search-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>«Мне это подходит?»</span>
+      </div>
+      <div class="search-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>«Зачем мне тратить тут своё время?»</span>
+      </div>
+    </div>
+
+    <p class="aos d4">Если ответы не понятны сразу, человек просто<br>закрывает вкладку и уходит.</p>
+    <p class="aos d4">И дело совсем не в том, что ваш продукт плохой<br>или вы слабый эксперт.</p>
+    <p class="aos d4">Просто сейчас внимание — это самое дорогое<br>сокровище.</p>
+    <p class="aos d4">Людям стало невероятно лень проходить квесты,<br>искать информацию по разным закрепам и<br>навигациям (которая к тому же постоянно<br>ломается)</p>
+    <p class="aos d4">Они хотят сразу увидеть главное:</p>
+    <p class="aos d4" style="font-size:16px;font-weight:600;color:var(--orange);">кто вы, что предлагаете и чем полезны<br>именно им.</p>
+    <p class="aos d4">И именно здесь включается<br>сила вайбкодинга.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 3: ABOUT
+     ============================================ -->
+<section class="s" id="about" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <h2 class="aos d1">Давайте<br>знакомиться </h2>
+    <div class="sep aos d1"></div>
+    <p class="aos d2" style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;">Меня зовут</p>
+    <h2 class="aos d2" style="font-family:'Playfair Display',serif;font-size:26px;font-weight:500;color:var(--orange);margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase;">Джамиля</h2>
+
+    <p class="aos d3">Я помогаю экспертам и предпринимателям<br>перестать терять людей из-за сложной навигации<br>и освободить <span class="a">до 80% своего времени</span> для<br>действительно важных задач.</p>
+
+    <p class="aos d3">Вайбкодинг — это когда для вашего бизнеса<br>создаётся одна простая и удобная система в<br>интернете, где все ваши услуги разложены по<br>полочкам. Для этого используются <span class="a">понятные<br>сайты и искусственный интеллект.</span></p>
+
+    <p class="aos d3">Моя задача — сделать так, чтобы вам больше не<br>нужно было вручную отправлять кучу ссылок.</p>
+
+    <p class="aos d3">Я собираю всё, что у вас есть, в одно удобное место.</p>
+
+    <div class="card glass-card aos d4" style="margin-top:16px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        
+        <p style="margin:0;font-size:14px;">Клиент заходит туда и всего <span class="a">за 5 секунд</span><br>находит ответы на ВСЕ свои вопросы:<br>кто вы, чем занимаетесь, сколько это стоит<br>и где почитать отзывы.</p>
+      </div>
+    </div>
+
+    <h3 class="aos d5" style="margin-top:20px;">Человек сразу всё понимает<br><span class="a">и сам оставляет заявку</span></h3>
+    <div class="sep aos d5"></div>
+
+    <div class="aos d5" style="margin:20px 0;text-align:center;">
+      <img src="девушка.PNG" alt="Джамиля" style="max-width:280px;width:100%;height:auto;border-radius:16px;filter:drop-shadow(0 8px 24px rgba(232,137,58,0.15));">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 4: SERVICES + CERTIFICATES
+     ============================================ -->
+<section class="s" id="services" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    <h2 class="aos d1">Какие задачи<br><span class="a">я решаю</span></h2>
+    <div class="sep aos d1"></div>
+    <p class="aos d2">Я беру на себя техническую часть, чтобы вы могли<br>заниматься тем, что у вас получается лучше всего —<br><span class="a">развивать продукт и работать с клиентами.</span></p>
+
+    <div class="card glass-card aos d3" style="margin-top:16px;">
+      <div class="svc-item">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <div><h4>Сайты и лендинги</h4><p>Продающие сайты, которые с первого экрана<br>показывают ценность и ведут к заявке.</p></div>
+      </div>
+      <div class="svc-item">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+        <div><h4>Презентации</h4><p>Структурированные и стильные презентации,<br>которые помогают уверенно доносить<br>информацию и продавать.</p></div>
+      </div>
+      <div class="svc-item">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></span>
+        <div><h4>Мини-приложения и чат-боты</h4><p>Удобные инструменты в Telegram,<br>которые автоматизируют процессы<br>и делают взаимодействие с клиентами проще.</p></div>
+      </div>
+      <div class="svc-item">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg></span>
+        <div><h4>Автоматизация и интеграции</h4><p>Связываю сервисы и настраиваю процессы,<br>чтобы ваш бизнес работал слаженно и без рутины.</p></div>
+      </div>
+      <div class="svc-item">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.66-4.14 2.5 2.5 0 0 1 2.1-3.14"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.66-4.14 2.5 2.5 0 0 0-2.1-3.14"/></svg></span>
+        <div><h4>ИИ-решения для бизнеса</h4><p>Внедряю искусственный интеллект там,<br>где он экономит время, силы и увеличивает прибыль.</p></div>
+      </div>
+    </div>
+
+    <div class="card glass-card result-highlight aos d4" style="margin-top:16px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        
+        <h4 style="color:var(--orange);margin:0;">Результат для вас</h4>
+      </div>
+      <div class="result-list">
+        <div class="result-list-item">Больше доверия с первых секунд</div>
+        <div class="result-list-item">Клиенты сами понимают вашу ценность</div>
+        <div class="result-list-item">Автоматизация рутины</div>
+        <div class="result-list-item">Рост заявок и продаж</div>
+      </div>
+    </div>
+
+    <h3 class="aos d5" style="margin-top:24px;">Я постоянно <span class="a">учусь и развиваюсь</span></h3>
+    <div class="sep aos d5"></div>
+    <p class="aos d5">Внедряю самые свежие технологии и подтверждаю<br>свои знания сертификатами, чтобы ваш бизнес<br>выглядел дорого и современно.</p>
+
+    <div class="cert-wrap aos d5">
+      <img src="certificate-01.png" alt="Сертификат 1">
+      <img src="certificate-02.png" alt="Сертификат 2">
+    </div>
+
+    <p class="aos d5" style="text-align:center;font-size:14px;">Я не просто создаю сайты и презентации.<br><strong>Я создаю цифровые решения, которые работают на результат.</strong></p>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 6: MAIN SECRET
+     ============================================ -->
+<section class="s" id="main-secret" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <h2 class="aos d1">Главный секрет:<br><span class="a">почему люди уходят<br>к конкурентам?</span></h2>
+    <div class="sep aos d1"></div>
+
+    <div class="card glass-card aos d2" style="margin-bottom:16px;">
+      <p>Часто у эксперта потрясающий<br>продукт, но путь к покупке похож<br>на лабиринт.</p>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.2);margin:14px 0;"></div>
+      <p style="margin-bottom:12px;">Информация раскидана:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></span>
+          <span style="font-size:14px;">описание в одном посте,</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><circle cx="7" cy="7" r="1"/></svg></span>
+          <span style="font-size:14px;">прайс в другом,</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span style="font-size:14px;">отзывы в третьем…</span>
+        </div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.2);margin:14px 0;"></div>
+      <p>Клиенту приходится самому,<br>как детективу, собирать общую картину.</p>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.2);margin:14px 0;"></div>
+      <p>Но современный человек не будет<br>этого делать.</p>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.2);margin:14px 0;"></div>
+      <p>Ему лень.</p>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.2);margin:14px 0;"></div>
+      <p>Он пойдёт к тому, у кого всё<br>разложено по полочкам.</p>
+    </div>
+    <div class="dots aos"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+    
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 7: FOUR MISTAKES
+     ============================================ -->
+<section class="s" id="four-mistakes" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <h2 class="aos d1">И давайте разберём<br><span class="a">4 ошибки,</span><br><span class="a">из-за которых вы</span><br><span class="a">теряете деньги</span><br><span class="a">прямо сейчас.</span></h2>
+    <div class="sep aos d1"></div>
+
+    <div class="card glass-card aos d2" style="margin-bottom:16px;">
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <div><h4>1. Игры в детектива</h4><p>Чем больше кликов нужно сделать человеку, чтобы узнать цену или условия, тем выше шанс, что он уйдёт.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div><h4>2. Всё держится на переписках</h4><p>Вы превратились в круглосуточного менеджера. По 100 раз на день вручную пересылаете прайсы и кейсы вместо того, чтобы заниматься развитием.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><h4>3. Ценность продукта не видна.</h4><p>Мало написать «я продаю» или «я обучаю». Нужно показать, почему человеку стоит выбрать именно вас.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M9 2v2"/><path d="M9 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/></svg></span>
+        <div><h4>4. Технологии не работают на вас.</h4><p>Искусственный интеллект и сайты созданы для того, чтобы экономить ваше время, а не лежать мёртвым грузом.</p></div>
+      </div>
+    </div>
+
+    <div class="card glass-card result-highlight aos d3" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        
+        <p style="margin:0;font-size:14px;">Сейчас разберём каждую ошибку<br>подробно и, что главное,<br><span class="a" style="font-weight:700;">вы получите готовое решение!</span></p>
+      </div>
+    </div>
+
+    <div class="card glass-card aos d4" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        
+        <p style="margin:0;font-size:14px;">А в конце вас ждёт подарок,<br>который поможет вам<br><span class="a" style="font-weight:700;">сделать первый шаг.</span></p>
+      </div>
+    </div>
+
+    <div class="dots aos"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+    
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 8: RESULTS
+     ============================================ -->
+<section class="s" id="results" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <h2 class="aos d1">Что вы получаете,<br><span class="a">внедрив вайбкодинг</span><br><span class="a">со мной?</span></h2>
+    <div class="sep aos d1"></div>
+
+    <div class="card glass-card aos d2" style="margin-bottom:16px;">
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5"/><path d="M13 17c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5"/><path d="M8 12c0 2.8 2.2 5 5 5"/></svg></span>
+        <div><p style="margin:0;">Вместо хаоса и ломающихся ссылок<br>ваш клиент получает чёткую, красивую<br>и понятную дорожку к покупке.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <div><h4>Что мы создаём на выходе:</h4><p style="margin:0;">Сайт или лендинг — ваша идеальная<br>визитка, которая сама доносит<br>экспертность за секунды.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div><p style="margin:0;">Понятная презентация — закрывает<br>все вопросы о цене и ценности,<br>вызывая доверие.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.66-4.14 2.5 2.5 0 0 1 2.1-3.14"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.66-4.14 2.5 2.5 0 0 0-2.1-3.14"/></svg></span>
+        <div><p style="margin:0;">Умные ИИ-инструменты — берут на себя<br>всю дорогую и долгую рутину (написание<br>текстов, поиск идей, аналитика).</p></div>
+      </div>
+    </div>
+
+    <div class="card glass-card result-highlight aos d3" style="margin-bottom:16px;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;"><h4 style="font-size:15px;color:var(--orange);margin:0;">Главный результат для вашего бизнеса:</h4></div>
+      <p>У вас освобождается в <span class="a">5 раз больше времени,</span><br>которое вы теперь можете направить на запуск<br>новых продуктов, развитие проекта, творчество<br>или качественный отдых.</p>
+      <p>При этом вы получаете в <span class="a">Х5 раз больше</span><br>возможностей для привлечения клиентов,<br>потому что система помогает человеку быстрее<br>понять ваш продукт и принять решение.</p>
+      <p>В личку приходят не просто вопросы «а какая<br>цена?», а <span class="a">люди, которые готовы покупать</span></p>
+    </div>
+    <div class="dots aos"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+    
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 9: WORK PROCESS
+     ============================================ -->
+<section class="s" id="work-process" style="padding-top:60px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <h2 class="aos d1">Как проходит<br><span class="a">работа со мной</span></h2>
+    <div class="sep aos d1"></div>
+    <p class="aos d2">Я не начинаю с банального вопроса:<br><span class="a">«Какой сайт вам нарисовать?»</span></p>
+    <p class="aos d2" style="margin-bottom:20px;">Мы смотрим глубже:<br><span class="a">«Где сейчас вы теряете людей<br>и как облегчить им путь к покупке?»</span></p>
+
+    <div class="card glass-card aos d3" style="margin-bottom:16px;">
+      <div class="step">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <div><h4>1. Погружение:</h4><p>Я изучаю ваш продукт и нахожу места,<br>где клиент может потерять интерес.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div><h4>2. Подбор решения:</h4><p>Мы решаем, что даст максимальный<br>результат именно вам: сайт, презентация<br>или автоматизация через ИИ.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <div><h4>3. Разработка:</h4><p>Я создаю удобное решение<br>с помощью вайб-кодинга и ИИ.</p></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:14px 0;"></div>
+      <div class="step">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><h4>4. Тестирование:</h4><p>Мы проверяем всё глазами обычного<br>пользователя, чтобы инструмент был<br>понятным и удобным.</p></div>
+      </div>
+    </div>
+
+    <h3 class="aos d4" style="font-size:19px;font-weight:700;margin-bottom:12px;">Мои решения <span class="a">подойдут вам,</span> если вы:</h3>
+    <div class="sep aos d4"></div>
+    <div class="aos d5" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+      <div class="feat-card glass-feat">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <div class="feat-card-content"><p>Эксперт и хотите, чтобы ваши знания выглядели дорого и профессионально.</p></div>
+      </div>
+      <div class="feat-card glass-feat">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <div class="feat-card-content"><p>Предприниматель, который продаёт товары или услуги и устал от ручных переписок.</p></div>
+      </div>
+      <div class="feat-card glass-feat">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <div class="feat-card-content"><p>Развиваете личный бренд и хотите, чтобы клиенты понимали вас с первого взгляда.</p></div>
+      </div>
+      <div class="feat-card glass-feat">
+        <span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.66-4.14 2.5 2.5 0 0 1 2.1-3.14"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.66-4.14 2.5 2.5 0 0 0-2.1-3.14"/></svg></span>
+        <div class="feat-card-content"><p>Хотите внедрить ИИ, упростить процессы и освободить своё время для развития проекта.</p></div>
+      </div>
+    </div>
+    <div class="dots aos"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+    
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION 10: GIFT
+     ============================================ -->
+<section class="s" id="gift" style="padding-top:60px;padding-bottom:100px;">
+  <div class="bg-deco">
+    <div class="arc" style="width:500px;height:500px;top:10%;right:-250px;animation-delay:0s;"></div>
+    <div class="arc" style="width:700px;height:700px;top:30%;right:-350px;animation-delay:1s;"></div>
+    <div class="glow" style="width:250px;height:250px;top:20%;right:-50px;"></div>
+  
+    <div class="shine-line" style="height:350px;top:5%;right:15%;animation-delay:0s;"></div>
+    <div class="shine-line" style="height:250px;top:40%;right:8%;animation-delay:1.5s;opacity:0.5;"></div>
+    <div class="shine-line" style="height:180px;top:70%;right:20%;animation-delay:3s;opacity:0.3;"></div>
+    <div class="shine-spot" style="top:15%;right:10%;animation-delay:0.3s;"></div>
+    <div class="shine-spot" style="top:55%;right:5%;width:100px;height:100px;animation-delay:2s;"></div>
+    <div class="sparkle" style="top:25%;right:18%;animation-delay:0.5s;"></div>
+    <div class="sparkle" style="top:60%;right:25%;animation-delay:1.8s;"></div>
+    <div class="sparkle" style="top:80%;right:12%;animation-delay:2.5s;"></div>
+    <div class="light-sweep" style="animation-delay:1s;"></div>
+</div>
+  <div class="s-inner">
+    
+    <div class="card glass-card aos d1" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        
+        <h2 style="font-size:26px;font-weight:700;line-height:1.2;margin:0;">Подарок<br><span class="a">для вас</span></h2>
+      </div>
+      <div class="sep"></div>
+      <p>Если у вас классный продукт, но вам<br>приходится постоянно отвечать на одни<br>и те же вопросы, объяснять одно и то же,<br>а клиенты всё равно уходят — давайте<br>это исправим.</p>
+      <p>Я приглашаю вас прямо в <a href="https://t.me/ytka_v_kepkee" target="_blank" rel="noopener noreferrer" class="tg-link">Telegram<span class="tg-link-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-16.06 6.2a2.25 2.25 0 0 0-.215 4.07l3.64 1.21 1.42 4.53a2.25 2.25 0 0 0 3.93.52l2.13-3.24 4.18 1.38a2.25 2.25 0 0 0 2.86-1.38l2.66-10.64a2.242 2.242 0 0 0-1.55-2.78z"/><path d="M9.5 13.5L15 9l-4.5 6.5"/></svg></span></a></p>
+      <h4 style="font-size:15px;font-weight:700;margin:16px 0 12px;">Мы вместе посмотрим:</h4>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:10px;"><span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span><span style="font-size:14px;">Как ваш проект выглядит со стороны<br>для обычного клиента.</span></div>
+        <div style="display:flex;align-items:center;gap:10px;"><span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span style="font-size:14px;">Где именно вы теряете<br>внимание людей.</span></div>
+        <div style="display:flex;align-items:center;gap:10px;"><span class="ico-box ico-box-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.39a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span style="font-size:14px;">Какие процессы можно упростить<br>с помощью современных инструментов.</span></div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.2);margin:14px 0;"></div>
+      <p>Вы поймёте, какое решение нужно вашему<br>бизнесу прямо сейчас, чтобы сделать путь<br>клиента проще.</p>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+        <a href="https://t.me/ytka_v_kepkee" target="_blank" rel="noopener noreferrer" class="cta-btn" style="width:100%;justify-content:center;">
+          <span>Напишите мне в Telegram</span>
+          <span class="tg-icon" style="margin-left:8px;background:var(--orange);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-16.06 6.2a2.25 2.25 0 0 0-.215 4.07l3.64 1.21 1.42 4.53a2.25 2.25 0 0 0 3.93.52l2.13-3.24 4.18 1.38a2.25 2.25 0 0 0 2.86-1.38l2.66-10.64a2.242 2.242 0 0 0-1.55-2.78z"/><path d="M9.5 13.5L15 9l-4.5 6.5"/></svg></span>
+        </a>
+        <a href="https://wa.me/89887221888" target="_blank" rel="noopener noreferrer" class="cta-btn wa-btn" style="width:100%;justify-content:center;">
+          <span>Или напишите в WhatsApp</span>
+          <span class="wa-icon" style="margin-left:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card glass-card result-highlight aos d2" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        
+        <div>
+          <p style="margin:0;font-size:14px;"><span class="a" style="font-weight:700;">Сегодня выигрывают те,</span><br>кто умеет ценить время клиента<br>и быстро показывать пользу.</p>
+        </div>
+      </div>
+      <div style="width:100%;height:1px;background:rgba(232,137,58,0.15);margin:12px 0;"></div>
+      <p style="margin:0;font-size:14px;"><span class="a" style="font-weight:700;">Первые 5 секунд</span> могут решить,<br>останется человек с вами или уйдёт дальше.</p>
+    </div>
+
+    
+    <div class="marquee-wrap aos d4">
+      <div class="marquee">
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+        <span>✰✰✰ Вайбкодинг 2026 ✰✰✰ Мини-урок ✰✰✰</span>
+      </div>
+    </div>
+
+<div class="dots aos"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p>Вайбкодинг 2026 — <span class="a">Джамиля</span></p>
+  <p style="font-size:12px;">Сайты · Презентации · ИИ-автоматизация</p>
+  <a href="https://t.me/ytka_v_kepkee" target="_blank" rel="noopener noreferrer" class="tg-link" style="margin-top:12px;display:inline-flex;">
+    <span class="tg-link-c" style="width:28px;height:28px;background:var(--orange);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-16.06 6.2a2.25 2.25 0 0 0-.215 4.07l3.64 1.21 1.42 4.53a2.25 2.25 0 0 0 3.93.52l2.13-3.24 4.18 1.38a2.25 2.25 0 0 0 2.86-1.38l2.66-10.64a2.242 2.242 0 0 0-1.55-2.78z"/><path d="M9.5 13.5L15 9l-4.5 6.5"/></svg></span>
+    <span style="margin-left:6px;">@ytka_v_kepkee</span>
+  </a>
+</footer>
+
+<script>
+// Mobile menu toggle
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Section-level scroll animation with performance optimization
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      sectionObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -100px 0px' });
+
+document.querySelectorAll('.s').forEach(section => sectionObserver.observe(section));
+
+// Individual aos elements
+const aosObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      aosObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.aos').forEach(el => aosObserver.observe(el));
+
+// Parallax effect for background decorations
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const scrolled = window.pageYOffset;
+      document.querySelectorAll('.arc').forEach((arc, i) => {
+        arc.style.transform = `translateY(${scrolled * (0.02 + i * 0.01)}px)`;
+      });
+      document.querySelectorAll('.glow').forEach((glow, i) => {
+        glow.style.transform = `translateY(${scrolled * (0.03 + i * 0.015)}px)`;
+      });
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Header hide/show on scroll
+let lastScroll = 0;
+const header = document.querySelector('.header');
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > 100) {
+    header.style.transform = currentScroll > lastScroll ? 'translateY(-100%)' : 'translateY(0)';
+    header.style.transition = 'transform 0.3s ease';
+  } else {
+    header.style.transform = 'translateY(0)';
+  }
+  lastScroll = currentScroll;
+});
+</script>
+
+
+<!-- Floating star -->
+<div class="floating-star" id="floatingStar"></div>
+
+<style>
+/* Floating star - bright, shiny, on right side */
+.floating-star {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(232,180,100,0.8) 30%, rgba(200,140,60,0.4) 60%, transparent 80%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 1s ease;
+  filter: blur(0.3px);
+  box-shadow: 
+    0 0 6px 2px rgba(255,200,120,0.6),
+    0 0 12px 4px rgba(232,160,80,0.3),
+    0 0 24px 8px rgba(200,140,60,0.15);
+}
+.floating-star.visible {
+  opacity: 0.9;
+}
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  25% { transform: scale(1.6); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+  75% { transform: scale(1.8); opacity: 1; }
+}
+.floating-star.twinkle {
+  animation: starTwinkle 1.5s ease-in-out infinite;
+}
+
+/* Marquee ticker */
+.marquee-wrap {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  background: rgba(232,122,42,0.06);
+  border-top: 1px solid rgba(232,122,42,0.12);
+  border-bottom: 1px solid rgba(232,122,42,0.12);
+  padding: 8px 0;
+  margin-top: 28px;
+}
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marqueeScroll 10s linear infinite;
+  width: max-content;
+}
+.marquee span {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--orange);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 0 30px;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+</style>
+
+<script>
+// Floating star scroll behavior
+(function() {
+  const star = document.getElementById('floatingStar');
+  let lastScrollY = window.scrollY;
+  let starY = window.innerHeight * 0.3;
+  let starX = window.innerWidth * 0.85;
+  let targetY = starY;
+  let velocity = 0;
+  let isVisible = false;
+
+  // Position star on RIGHT side
+  starX = window.innerWidth * 0.92;
+  star.style.left = starX + 'px';
+  star.style.top = starY + 'px';
+
+  // Show star after a delay
+  setTimeout(() => {
+    star.classList.add('visible', 'twinkle');
+    isVisible = true;
+  }, 2000);
+
+  window.addEventListener('scroll', () => {
+    if (!isVisible) return;
+
+    const currentScrollY = window.scrollY;
+    const scrollDelta = currentScrollY - lastScrollY;
+
+    // Star moves down when scrolling down, up when scrolling up
+    // Gentle floating motion
+    targetY += scrollDelta * 0.15;
+
+    // Add gentle sine wave drift
+    const time = Date.now() * 0.001;
+    const drift = Math.sin(time) * 0.5;
+
+    // Keep star within viewport with padding
+    const padding = 60;
+    const maxY = document.body.scrollHeight - padding;
+    const minY = padding;
+
+    if (targetY > maxY) targetY = maxY;
+    if (targetY < minY) targetY = minY;
+
+    // Smooth interpolation
+    starY += (targetY - starY) * 0.08 + drift;
+
+    star.style.top = starY + 'px';
+
+    // Subtle horizontal drift on right side
+    const xDrift = Math.cos(time * 0.7) * 12;
+    star.style.left = (starX + xDrift) + 'px';
+
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+
+  // Continuous smooth animation
+  function animateStar() {
+    if (isVisible) {
+      const time = Date.now() * 0.001;
+      const xDrift = Math.cos(time * 0.7) * 12;
+      star.style.left = (starX + xDrift) + 'px';
+    }
+    requestAnimationFrame(animateStar);
+  }
+  animateStar();
+})();
+</script>
+
+</body>
+</html>
